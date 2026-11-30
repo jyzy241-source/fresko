@@ -1,0 +1,1 @@
+(function(){function fix(){document.querySelectorAll('.modal-backdrop button').forEach(b=>{if(/cerrar e imprimir/i.test(b.textContent||'')){const c=b.cloneNode(true);c.textContent='Cerrar turno';c.dataset.cashFixed='1';b.replaceWith(c)}})}new MutationObserver(fix).observe(document.body,{childList:true,subtree:true});fix()})();

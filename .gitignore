@@ -1,0 +1,12 @@
+node_modules/
+*.db
+*.db-shm
+*.db-wal
+backups/
+*.zip
+.env
+.env.*
+!.env.example
+*.log
+dist/
+release/

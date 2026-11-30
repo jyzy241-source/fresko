@@ -1,0 +1,1 @@
+.status-buttons{display:flex;flex-wrap:wrap;gap:6px;margin:12px 0}.status-buttons button{background:#eef2ed;color:#31543e;font-size:11px;padding:8px 9px}.status-buttons button.selected{background:#c9ed63;color:#123d2b}.status-buttons button:last-child{background:#f8dddd;color:#9b3030}.order-actions{display:flex;flex-wrap:wrap;gap:7px}

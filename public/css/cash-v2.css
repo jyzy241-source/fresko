@@ -1,0 +1,1 @@
+.cash-head{display:flex;justify-content:space-between;align-items:end;margin-bottom:18px}.cash-head h2{margin:0}.cash-grid{display:grid;grid-template-columns:1.4fr 1fr;gap:18px}.cash-open{max-width:600px}.cash-open button{margin-top:10px}@media(max-width:800px){.cash-grid{grid-template-columns:1fr}}

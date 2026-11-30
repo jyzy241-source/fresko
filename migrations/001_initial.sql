@@ -1,0 +1,1 @@
+-- El esquema inicial se aplica automáticamente desde src/database.js.

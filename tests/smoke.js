@@ -1,0 +1,1 @@
+const http=require('http');const get=p=>new Promise((res,rej)=>http.get('http://localhost:4200'+p,r=>{let s='';r.on('data',x=>s+=x);r.on('end',()=>res(r.statusCode))}).on('error',rej));(async()=>{for(const p of ['/api/health','/api/categories','/api/products'])if(await get(p)!==200)throw Error(p);console.log('Smoke API OK')})().catch(e=>{console.error(e);process.exit(1)});

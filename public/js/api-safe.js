@@ -1,0 +1,1 @@
+api=async function(u,o){const r=await fetch('/api'+u,{headers:{'Content-Type':'application/json'},...o}),text=await r.text();let d=null;try{d=text?JSON.parse(text):null}catch(e){throw Error('Respuesta inválida del servidor')};if(!r.ok)throw Error(d?.error||'Error en la operación');return d};

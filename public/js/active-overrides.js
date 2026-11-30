@@ -1,0 +1,1 @@
+async function pay(id){try{const o=state.orders.find(x=>x.id===id);await api('/orders/'+id+'/pay',{method:'POST',body:JSON.stringify({method:'cash',received:o.total})});const full=await api('/orders/'+id);showInvoice(full);await load();toast('Pago registrado')}catch(e){toast(e.message)}}

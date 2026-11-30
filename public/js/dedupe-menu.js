@@ -1,0 +1,1 @@
+(function(){const old=window.filterProducts;window.filterProducts=function(){const seen=new Set(),before=state.products;state.products=before.filter(p=>{const k=(p.name||'').trim().toLowerCase()+'|'+p.category_id+'|'+p.price;if(seen.has(k))return false;seen.add(k);return true});try{old()}finally{state.products=before}}})();

@@ -1,0 +1,8 @@
+(function(){
+  const basePos=window.pos;
+  window.pos=function(){basePos();const service=document.querySelector('#service');if(!service)return;const input=document.createElement('input');input.id='delivery-fee';input.type='number';input.min='0';input.step='0.01';input.placeholder='Cargo de delivery RD$';input.style.display=service.value==='delivery'?'block':'none';service.insertAdjacentElement('afterend',input);service.addEventListener('change',()=>{input.style.display=service.value==='delivery'?'block':'none';drawCart();});drawCart()};
+  const oldDraw=window.drawCart;
+  window.drawCart=function(){oldDraw();const fee=Number(document.querySelector('#delivery-fee')?.value||0);const service=document.querySelector('#service')?.value;if(service==='delivery'&&fee){const total=document.querySelector('#total');const base=state.cart.reduce((s,i)=>s+i.price*i.quantity,0);if(total)total.textContent='RD$ '+(base+fee).toFixed(2)}};
+  const oldSave=window.saveOrder;
+  window.saveOrder=async function(k){if(k||!document.querySelector('#delivery-fee'))return oldSave(k);try{if(!state.cart.length)throw Error('Agrega al menos un producto');const service=document.querySelector('#service').value,fee=service==='delivery'?Number(document.querySelector('#delivery-fee').value||0):0;const b=await api('/orders',{method:'POST',body:JSON.stringify({items:state.cart.map(i=>({product_id:i.id,quantity:i.quantity,note:i.note||''})),service_type:service,delivery_fee:fee,customer_name:document.querySelector('#customer').value})});const o=await api('/orders/'+b.id);state.cart=[];paymentModal(o);await load()}catch(e){toast(e.message)}};
+})();
