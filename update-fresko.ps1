@@ -33,7 +33,7 @@ try {
   $source = Get-ChildItem -LiteralPath $extract -Directory | Select-Object -First 1
   if (-not $source) { throw 'No se encontró el contenido de la actualización.' }
 
-  $copyItems = @('public','src','migrations','scripts','server.js','package.json','package-lock.json','README.md','start.bat','start.sh','fresko-launch.bat','update-fresko.ps1')
+  $copyItems = @('public','src','migrations','scripts','server.js','package.json','package-lock.json','README.md','start.bat','start.sh','fresko-launch.bat','launch.bat','update-fresko.ps1')
   foreach ($item in $copyItems) {
     $from = Join-Path $source.FullName $item
     $to = Join-Path $appRoot $item
