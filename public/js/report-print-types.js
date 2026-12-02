@@ -11,7 +11,7 @@ window.exportReportMenu=function(){const m=document.createElement('div');m.class
   const payment = v => ({cash:'EFECTIVO', card:'TARJETA', transfer:'TRANSFERENCIA', mixed:'PAGO MIXTO'}[v] || 'PENDIENTE');
   const esc = v => String(v ?? '').replace(/[&<>\"]/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','\"':'&quot;'}[c]));
   function items(o){
-    if(Array.isArray(o.items)) return o.items.map(i => ({name:i.name || i.product_name || 'Producto', qty:i.quantity || i.qty || 1, total:Number(i.price ?? i.unit_price ?? 0) * Number(i.quantity || i.qty || 1), note:i.note || ''}));
+    if(Array.isArray(o.items)) return o.items.map(i => ({name:i.name || i.product_name || 'Producto', qty:i.quantity || i.qty || 1, total:Number(i.line_total ?? i.total ?? (Number(i.price ?? i.unit_price ?? 0) * Number(i.quantity || i.qty || 1))), note:i.note || ''}));
     if(Array.isArray(o.products)) return o.products.map(i => ({name:i.name || i.product_name || 'Producto', qty:i.quantity || 1, total:Number(i.price || 0) * Number(i.quantity || 1), note:i.note || ''}));
     return [];
   }
